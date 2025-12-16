@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформер: Ассасин против гоблинов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> Платформер: Путь Ассасина</h1>
+            <div class="game-info">
+                <div class="score-display">
+                    <i class="fas fa-gem"></i> Камни: <span id="score">0</span>/<span id="total-stones">0</span>
+                </div>
+                <div class="level-display">
+                    <i class="fas fa-map"></i> Уровень: <span id="level">1</span>/5
+                </div>
+                <div class="health-display">
+                    <i class="fas fa-heart"></i> Жизни: <span id="health">3</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <canvas id="gameCanvas" width="1200" height="600"></canvas>
+            
+            <div class="controls">
+                <button id="startBtn" class="btn btn-start">
+                    <i class="fas fa-play"></i> Старт
+                </button>
+                <button id="pauseBtn" class="btn btn-pause">
+                    <i class="fas fa-pause"></i> Пауза
+                </button>
+                <button id="restartBtn" class="btn btn-restart">
+                    <i class="fas fa-redo"></i> Рестарт
+                </button>
+                <button id="fullscreenBtn" class="btn btn-fullscreen">
+                    <i class="fas fa-expand"></i> Полный экран
+                </button>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Управление:</h3>
+                <div class="keys">
+                    <div><span class="key">←</span> или <span class="key">A</span> - Влево</div>
+                    <div><span class="key">→</span> или <span class="key">D</span> - Вправо</div>
+                    <div><span class="key">ПРОБЕЛ</span> или <span class="key">W</span> - Прыжок</div>
+                    <div><span class="key">P</span> - Пауза</div>
+                    <div><span class="key">R</span> - Рестарт уровня</div>
+                </div>
+                <p class="objective">
+                    <i class="fas fa-bullseye"></i> <strong>Цель:</strong> Соберите все камни на уровне, избегая гоблинов!
+                </p>
+            </div>
+        </div>
+
+        <div class="level-selector">
+            <h3><i class="fas fa-layer-group"></i> Выбор уровня:</h3>
+            <div class="level-buttons">
+                <button class="level-btn" data-level="1">Уровень 1</button>
+                <button class="level-btn" data-level="2">Уровень 2</button>
+                <button class="level-btn" data-level="3">Уровень 3</button>
+                <button class="level-btn" data-level="4">Уровень 4</button>
+                <button class="level-btn" data-level="5">Уровень 5</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="startModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-play-circle"></i> Добро пожаловать в игру!</h2>
+            <p>Вы - ассасин, которому нужно собрать магические камни на 5 уровнях.</p>
+            <p>Избегайте гоблинов и используйте платформы, чтобы добраться до всех камней.</p>
+            <button id="startGameBtn" class="btn btn-start">Начать игру</button>
+        </div>
+    </div>
+
+    <div id="levelCompleteModal" class="modal hidden">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> Уровень пройден!</h2>
+            <p>Вы собрали все камни на уровне <span id="completedLevel">1</span>.</p>
+            <div class="modal-buttons">
+                <button id="nextLevelBtn" class="btn btn-start">Следующий уровень</button>
+                <button id="menuBtn" class="btn btn-pause">В меню</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2><i class="fas fa-skull-crossbones"></i> Игра окончена!</h2>
+            <p>Вы проиграли. Попробуйте еще раз!</p>
+            <button id="restartGameBtn" class="btn btn-restart">Начать заново</button>
+        </div>
+    </div>
+
+    <div id="gameCompleteModal" class="modal hidden">
+        <div class="modal-content">
+            <h2><i class="fas fa-crown"></i> Поздравляем!</h2>
+            <p>Вы прошли все 5 уровней и стали легендарным ассасином!</p>
+            <p>Общий счет: <span id="finalScore">0</span> камней</p>
+            <button id="completeRestartBtn" class="btn btn-restart">Играть снова</button>
+        </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/platform.js"></script>
+    <script src="js/stone.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
